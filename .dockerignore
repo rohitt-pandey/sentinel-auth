@@ -1,0 +1,14 @@
+.git
+.venv
+.env
+.pytest_cache
+.ruff_cache
+__pycache__
+*.pyc
+tests
+loadtest
+keys/*.pem
+ml/data
+ml/generate_data.py
+ml/train.py
+ml/export_onnx.py

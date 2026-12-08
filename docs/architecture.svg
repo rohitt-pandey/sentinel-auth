@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 480" width="920" height="480" style="background:#ffffff;font-family:'Segoe Print','Comic Sans MS','Chalkboard SE',sans-serif;">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e1e1e" />
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#6741d9" />
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0c8599" />
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="460" y="38" text-anchor="middle" font-size="22" font-weight="bold" fill="#1e1e1e">
+    SentinelAuth — Real-Time Auth &amp; Anomaly Detection Architecture
+  </text>
+
+  <!-- Client Box -->
+  <rect x="35" y="135" width="200" height="115" rx="14" fill="#d0ebff" stroke="#1971c2" stroke-width="2.5" />
+  <text x="135" y="170" text-anchor="middle" font-size="15" font-weight="bold" fill="#1864ab">Auth Client / Gateway</text>
+  <text x="135" y="195" text-anchor="middle" font-size="12.5" fill="#1e1e1e">ES256 / RS256 Signed JWT</text>
+  <text x="135" y="216" text-anchor="middle" font-size="12.5" fill="#1e1e1e">Geo, IP, Device, Timestamp</text>
+
+  <!-- FastAPI Box -->
+  <rect x="315" y="120" width="235" height="145" rx="14" fill="#d3f9d8" stroke="#2f9e44" stroke-width="2.5" />
+  <text x="432" y="152" text-anchor="middle" font-size="15" font-weight="bold" fill="#2b8a3e">FastAPI + Uvicorn (Async)</text>
+  <text x="432" y="178" text-anchor="middle" font-size="12.5" fill="#1e1e1e">RequestID + Structlog JSON</text>
+  <text x="432" y="200" text-anchor="middle" font-size="12.5" fill="#1e1e1e">1. Verify Signature &amp; Skew</text>
+  <text x="432" y="222" text-anchor="middle" font-size="12.5" fill="#1e1e1e">2. HMAC-SHA256 PII Hash</text>
+  <text x="432" y="244" text-anchor="middle" font-size="12" fill="#2b8a3e">(Zero Raw PII Beyond Here)</text>
+
+  <!-- Redis Box -->
+  <rect x="630" y="75" width="255" height="135" rx="14" fill="#ffe3e3" stroke="#e03131" stroke-width="2.5" />
+  <text x="757" y="104" text-anchor="middle" font-size="15" font-weight="bold" fill="#c92a2a">Redis (redis.asyncio)</text>
+  <text x="757" y="130" text-anchor="middle" font-size="12.5" fill="#1e1e1e">Atomic Lua ZSET Rate Limiter</text>
+  <text x="757" y="152" text-anchor="middle" font-size="12.5" fill="#1e1e1e">1m / 5m Velocity &amp; Fail Ratio</text>
+  <text x="757" y="174" text-anchor="middle" font-size="12.5" fill="#1e1e1e">Haversine Geo-Jump &amp; Device Hash</text>
+  <text x="757" y="195" text-anchor="middle" font-size="11.5" fill="#c92a2a">429 BLOCK on Limit Exceeded</text>
+
+  <!-- ONNX Box -->
+  <rect x="630" y="255" width="255" height="135" rx="14" fill="#fff3bf" stroke="#f08c00" stroke-width="2.5" />
+  <text x="757" y="284" text-anchor="middle" font-size="15" font-weight="bold" fill="#d9480f">ONNX Risk Engine (&lt; 20 ms)</text>
+  <text x="757" y="310" text-anchor="middle" font-size="12.5" fill="#1e1e1e">IsolationForest (8-dim float32)</text>
+  <text x="757" y="332" text-anchor="middle" font-size="12.5" fill="#1e1e1e">Timeout / Error -&gt; Rule Fallback</text>
+  <text x="757" y="356" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e1e1e">ALLOW &lt; 0.45 | CHALLENGE | BLOCK &gt; 0.75</text>
+
+  <!-- PostgreSQL Box -->
+  <rect x="315" y="335" width="235" height="115" rx="14" fill="#e5dbff" stroke="#6741d9" stroke-width="2.5" />
+  <text x="432" y="368" text-anchor="middle" font-size="15" font-weight="bold" fill="#5f3dc4">PostgreSQL (Async)</text>
+  <text x="432" y="393" text-anchor="middle" font-size="12.5" fill="#1e1e1e">SQLAlchemy 2.0 + Alembic</text>
+  <text x="432" y="415" text-anchor="middle" font-size="12.5" fill="#1e1e1e">Anonymized Audit Logs</text>
+  <text x="432" y="435" text-anchor="middle" font-size="11.5" fill="#5f3dc4">(Non-blocking BackgroundTasks)</text>
+
+  <!-- Observability Box -->
+  <rect x="35" y="335" width="200" height="115" rx="14" fill="#c5f6fa" stroke="#0c8599" stroke-width="2.5" />
+  <text x="135" y="368" text-anchor="middle" font-size="15" font-weight="bold" fill="#0b7285">Observability</text>
+  <text x="135" y="393" text-anchor="middle" font-size="12.5" fill="#1e1e1e">GET /api/v1/metrics</text>
+  <text x="135" y="414" text-anchor="middle" font-size="12.5" fill="#1e1e1e">p50 / p95 / p99 Latency</text>
+  <text x="135" y="435" text-anchor="middle" font-size="12.5" fill="#1e1e1e">GET /health Readiness</text>
+
+  <!-- Arrows -->
+  <line x1="235" y1="192" x2="310" y2="192" stroke="#1e1e1e" stroke-width="2.2" marker-end="url(#arrow)" />
+  <text x="272" y="182" text-anchor="middle" font-size="11" fill="#1e1e1e">POST</text>
+
+  <line x1="550" y1="165" x2="625" y2="145" stroke="#1e1e1e" stroke-width="2.2" marker-end="url(#arrow)" />
+  <text x="588" y="142" text-anchor="middle" font-size="11" fill="#1e1e1e">hashes</text>
+
+  <line x1="757" y1="210" x2="757" y2="250" stroke="#1e1e1e" stroke-width="2.2" marker-end="url(#arrow)" />
+  <text x="795" y="235" text-anchor="middle" font-size="11" fill="#1e1e1e">features</text>
+
+  <line x1="630" y1="312" x2="555" y2="235" stroke="#1e1e1e" stroke-width="2.2" marker-end="url(#arrow)" />
+  <text x="605" y="265" text-anchor="middle" font-size="11" fill="#1e1e1e">decision</text>
+
+  <line x1="432" y1="265" x2="432" y2="330" stroke="#6741d9" stroke-width="2.2" stroke-dasharray="6,4" marker-end="url(#arrow-purple)" />
+  <text x="478" y="302" text-anchor="middle" font-size="11" fill="#5f3dc4">async audit</text>
+
+  <line x1="315" y1="240" x2="235" y2="335" stroke="#0c8599" stroke-width="2.2" stroke-dasharray="6,4" marker-end="url(#arrow-teal)" />
+  <text x="258" y="280" text-anchor="middle" font-size="11" fill="#0b7285">record</text>
+</svg>
